@@ -12,12 +12,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # Install dependencies
 pnpm install
 
-# Start dev server (frontend + backend together, http://localhost:8787)
+# Start dev server (frontend + backend together)
 pnpm run dev
 
 # Or run separately:
 pnpm run dev:frontend   # Vite only (http://localhost:5173)
-pnpm run dev:backend    # Node backend only (http://localhost:8787, tsx watch)
+pnpm run dev:backend    # Node backend only (http://localhost:8081, tsx watch)
 
 # Build (frontend dist/ + server dist-server/)
 pnpm run build
@@ -30,7 +30,7 @@ pnpm run lint         # ESLint
 pnpm run preview      # Preview production build
 ```
 
-**Note**: 开发时访问 `http://localhost:8787`（Node 进程同源托管前端与 API）。
+**Note**: 开发时访问 `http://localhost:5173`（Vite 开发服务器，API 反向代理到 Node 后端 `http://localhost:8081`）。后端端口由 `.env` 的 `PORT` 决定；本机 8787 落在 Windows 保留端口段（8785-9384），绑定会报 `EACCES`，故改用 8081。
 
 ## Architecture
 
@@ -88,7 +88,7 @@ AI_MODEL_ID=claude-sonnet-5
 # Gemini 原生协议根地址（Gemini 模型的思考内容只走原生协议才回传；
 # 如中转站 https://api.openai-proxy.org/google。不填则按 AI_BASE_URL 推导）
 AI_GEMINI_BASE_URL=
-PORT=8787
+PORT=8081
 ```
 
 For production, configure the same environment variables on the server (systemd/pm2 env, or a `.env` file next to `dist-server/`). The `VITE_API_BASE_URL` is not required — same-origin deployment resolves `/api` automatically.

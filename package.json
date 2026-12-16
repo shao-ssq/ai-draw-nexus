@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "run-p dev:backend dev:frontend",
-    "dev:frontend": "wait-on tcp:8787 && vite",
+    "dev:frontend": "wait-on tcp:8081 && vite",
     "dev:backend": "tsx watch server/index.ts",
     "build": "node scripts/copy-drawio.mjs && tsc -b && vite build && tsc -p tsconfig.server.json",
     "copy-drawio": "node scripts/copy-drawio.mjs",
